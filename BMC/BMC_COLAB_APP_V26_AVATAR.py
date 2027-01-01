@@ -1,4 +1,4 @@
-# BMC V25 — GROQ HRD SIMULATION
+# BMC V26 — GROQ HRD + AVATAR
 # V25: one-turn live comments; defer vague applications without follow-up questions.
 # V24: increase completion budget to prevent empty/incomplete JSON output.
 # V23: make absurd rejection playful, cheeky and less formal.
@@ -502,7 +502,7 @@ with gr.Blocks(**_BLOCKS_OPTIONS) as app:
     """)
     gr.Markdown(
         "# ⛏️ BITFLASH MINING CORPORATION\n"
-        "### V12 · VIRTUAL COMPANY SIMULATION · MODE UJI COBA\n"
+        "### V26 · VIRTUAL COMPANY SIMULATION · MODE UJI COBA\n"
         "Perusahaan komunitas fiktif independen. Bukan perusahaan resmi "
         "Bitflash, bukan lowongan sungguhan, dan tidak menerima investasi."
     )
@@ -561,7 +561,7 @@ with gr.Blocks(**_BLOCKS_OPTIONS) as app:
             reset_data, outputs=result
         )
 
-print("BMC V25 berjalan — MODE SIMULASI.")
+print("BMC V26 berjalan — MODE SIMULASI.")
 print("HRD utama | Asisten maksimal 5 kata.")
 print("Menunggu koneksi Gradio...")
 
