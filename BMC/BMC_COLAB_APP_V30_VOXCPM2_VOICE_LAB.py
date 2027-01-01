@@ -80,7 +80,7 @@ except Exception as e:
         "dan koneksi internet aktif. Lihat error di atas."
     ) from e
 
-def generate_voice(text, style, custom_direction, seed, steps):
+def generate_voice(text, style, custom_direction, steps):
     text = (text or "").strip()
     if not text:
         raise gr.Error("Tulis kalimat yang ingin diucapkan HRD.")
@@ -96,14 +96,13 @@ def generate_voice(text, style, custom_direction, seed, steps):
             text=prompt,
             cfg_value=2.0,
             inference_timesteps=int(steps),
-            seed=int(seed),
         )
         filename = OUT_DIR / f"hrd_{int(time.time() * 1000)}.wav"
         sf.write(str(filename), wav, model.tts_model.sample_rate)
         elapsed = time.time() - started
         status = (
             f"Berhasil dibuat · {elapsed:.1f} detik · "
-            f"{model.tts_model.sample_rate} Hz · seed {seed}"
+            f"{model.tts_model.sample_rate} Hz"
         )
         return str(filename), status
     except Exception as e:
@@ -132,9 +131,7 @@ with gr.Blocks(title="BMC V30 — VoxCPM2 Voice Lab", theme=gr.themes.Soft()) as
                 label="Arahan tambahan (opsional)",
                 placeholder="Contoh: bicara sedikit lebih cepat, terdengar akrab...",
             )
-            with gr.Row():
-                seed = gr.Number(value=42, precision=0, label="Seed")
-                steps = gr.Slider(8, 20, value=10, step=2, label="Kualitas / langkah inferensi")
+            steps = gr.Slider(8, 20, value=10, step=2, label="Kualitas / langkah inferensi")
             generate = gr.Button("🎧 Buat Suara HRD", variant="primary")
         with gr.Column(scale=2):
             audio = gr.Audio(label="Hasil suara HRD", type="filepath")
@@ -146,7 +143,7 @@ with gr.Blocks(title="BMC V30 — VoxCPM2 Voice Lab", theme=gr.themes.Soft()) as
             btn.click(lambda value=line: value, outputs=text)
     generate.click(
         generate_voice,
-        inputs=[text, style, custom, seed, steps],
+        inputs=[text, style, custom, steps],
         outputs=[audio, status],
     )
     gr.Markdown(
