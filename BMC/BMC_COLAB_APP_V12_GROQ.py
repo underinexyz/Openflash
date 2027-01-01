@@ -65,7 +65,7 @@ def connect():
 
 
 def clean(s):
-    return re.sub(r"\\s+", " ", (s or "").strip().lower())
+    return re.sub(r"\s+", " ", (s or "").strip().lower())
 
 
 def words(s):
@@ -78,7 +78,7 @@ def has_vulgar(s):
 
 def extract_name(s):
     m = re.search(
-        r"(?:nama saya|nama:|saya bernama)\\s+([A-Za-z0-9_ -]{2,32})",
+        r"(?:nama saya|nama:|saya bernama)\s+([A-Za-z0-9_ -]{2,32})",
         s, re.I
     )
     if m:
@@ -143,9 +143,9 @@ def save_employee(name, role):
 
 def reject_stamp(reason="Posisi tidak tersedia"):
     return (
-        "🛑 **CAP MEJA HRD: DITOLAK** 🛑\\n\\n"
-        f"HRD: {reason}. Maaf, BMC hanya simulasi pertambangan digital. 😂\\n\\n"
-        "HRD: Asisten, antar pelamar ke pintu keluar!\\n\\n"
+        "🛑 **CAP MEJA HRD: DITOLAK** 🛑\n\n"
+        f"HRD: {reason}. Maaf, BMC hanya simulasi pertambangan digital. 😂\n\n"
+        "HRD: Asisten, antar pelamar ke pintu keluar!\n\n"
         "Asisten: Siap, Bu!"
     )
 
@@ -317,7 +317,7 @@ def respond(message, history, api_key, model):
             try:
                 ai_text = groq_reply(msg, history, api_key, model)
                 if "DITOLAK" not in ai_text.upper():
-                    ai_text = "🛑 **CAP MEJA HRD: DITOLAK** 🛑\\n\\n" + ai_text
+                    ai_text = "🛑 **CAP MEJA HRD: DITOLAK** 🛑\n\n" + ai_text
                 return ai_text
             except Exception:
                 pass
@@ -331,9 +331,9 @@ def respond(message, history, api_key, model):
             "HRD: Naga? Anggaran makan saja terbatas! 😂",
         ]
         return (
-            "🛑 **CAP MEJA HRD: DITOLAK** 🛑\\n\\n"
+            "🛑 **CAP MEJA HRD: DITOLAK** 🛑\n\n"
             + random.choice(funny)
-            + "\\n\\nHRD: Asisten, antar keluar!\\n\\n"
+            + "\n\nHRD: Asisten, antar keluar!\n\n"
             + "Asisten: Siap, Bu!"
         )
 
@@ -345,7 +345,7 @@ def respond(message, history, api_key, model):
                 api_key.strip(), "[API KEY DISEMBUNYIKAN]"
             )[:450]
             return (
-                "HRD: Waduh, sambungan AI bermasalah. 😂\\n\\n"
+                "HRD: Waduh, sambungan AI bermasalah. 😂\n\n"
                 "DETAIL DEBUG: " + safe_error
             )
 
@@ -383,7 +383,7 @@ def roster():
             f"| {row[0]} | {row[1]} | {ROLES.get(row[2], row[2])} "
             f"| {row[3]} | {row[4]} |"
         )
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 
 def reset_data():
@@ -402,8 +402,8 @@ with gr.Blocks(
     theme=gr.themes.Soft(),
 ) as app:
     gr.Markdown(
-        "# ⛏️ BITFLASH MINING CORPORATION\\n"
-        "### V12 · VIRTUAL COMPANY SIMULATION · MODE UJI COBA\\n"
+        "# ⛏️ BITFLASH MINING CORPORATION\n"
+        "### V12 · VIRTUAL COMPANY SIMULATION · MODE UJI COBA\n"
         "Perusahaan komunitas fiktif independen. Bukan perusahaan resmi "
         "Bitflash, bukan lowongan sungguhan, dan tidak menerima investasi."
     )
@@ -447,14 +447,14 @@ with gr.Blocks(
 
     with gr.Tab("🧪 Pengaturan Tes"):
         gr.Markdown(
-            "- Pengawas pertama yang diterima memegang jabatan permanen.\\n"
-            "- Pelamar Pengawas berikutnya otomatis ditawarkan posisi Kru.\\n"
-            "- Lamaran absurd mendapat cap DITOLAK.\\n"
-            "- Asisten maksimal 5 kata dan hanya menanggapi HRD.\\n"
-            "- Groq aktif jika API key valid.\\n"
-            "- Tanpa API key, aplikasi memakai jawaban lokal.\\n"
-            "- Semua jabatan hanya peran simulasi.\\n"
-            "- Tidak ada koneksi YouTube Live.\\n"
+            "- Pengawas pertama yang diterima memegang jabatan permanen.\n"
+            "- Pelamar Pengawas berikutnya otomatis ditawarkan posisi Kru.\n"
+            "- Lamaran absurd mendapat cap DITOLAK.\n"
+            "- Asisten maksimal 5 kata dan hanya menanggapi HRD.\n"
+            "- Groq aktif jika API key valid.\n"
+            "- Tanpa API key, aplikasi memakai jawaban lokal.\n"
+            "- Semua jabatan hanya peran simulasi.\n"
+            "- Tidak ada koneksi YouTube Live.\n"
             "- Database lokal tersimpan selama runtime Colab hidup."
         )
         result = gr.Textbox(label="Status reset", interactive=False)
