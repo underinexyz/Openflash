@@ -46,7 +46,7 @@ SAMPLES = [
     "Eits, jangan kabur dulu! HRD belum selesai ngomong, nih!",
 ]
 
-def synthesize(api_key, voice_id, expression, text, speed):
+def synthesize(api_key, voice_id, expression, text):
     api_key = (api_key or "").strip()
     voice_id = (voice_id or "").strip()
     text = (text or "").strip()
@@ -65,8 +65,7 @@ def synthesize(api_key, voice_id, expression, text, speed):
         "text": instruction + " " + text,
         "reference_id": voice_id,
         "format": "mp3",
-        "latency": "balanced",
-        "prosody": {"speed": float(speed), "volume": 0}
+        "latency": "balanced"
     }
     headers = {
         "Authorization": "Bearer " + api_key,
@@ -113,7 +112,6 @@ with gr.Blocks(title="BMC V32 — VTuber Voice Lab", theme=gr.themes.Soft()) as 
                 label="Gaya suara",
             )
             text = gr.Textbox(label="Dialog HRD", value=SAMPLES[0], lines=4)
-            speed = gr.Slider(0.85, 1.15, value=1.0, step=0.05, label="Kecepatan bicara")
             go = gr.Button("🎧 Buat Suara VTuber", variant="primary")
         with gr.Column(scale=2):
             audio = gr.Audio(label="Hasil suara", type="filepath")
@@ -125,7 +123,7 @@ with gr.Blocks(title="BMC V32 — VTuber Voice Lab", theme=gr.themes.Soft()) as 
             btn.click(lambda value=sample: value, outputs=text)
     go.click(
         synthesize,
-        inputs=[api_key, voice_id, expression, text, speed],
+        inputs=[api_key, voice_id, expression, text],
         outputs=[audio, status],
     )
     gr.Markdown(
